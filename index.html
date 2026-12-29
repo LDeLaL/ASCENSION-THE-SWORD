@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#100b1c">
+  <meta name="description" content="ASCENSION THE SWORD - 검을 강화하고, 보관하고, 판매하세요.">
+  <title>ASCENSION THE SWORD</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="1-10-sword/1-sword.css">
+  <link rel="stylesheet" href="1-10-sword/2-sword.css">
+  <link rel="stylesheet" href="1-10-sword/3-sword.css">
+</head>
+<body>
+  <div class="ambient ambient-one"></div>
+  <div class="ambient ambient-two"></div>
+  <div class="stars" aria-hidden="true"></div>
+
+  <main class="game-shell">
+    <header class="topbar">
+      <a class="brand" href="#top" aria-label="ASCENSION THE SWORD 홈">
+        <span class="brand-mark">A</span>
+        <span class="brand-copy">
+          <strong>ASCENSION</strong>
+          <small>THE SWORD</small>
+        </span>
+      </a>
+      <div class="top-actions">
+        <div class="wallet" title="보유 골드">
+          <span class="coin-icon">✦</span>
+          <span id="goldValue">0</span>
+          <small>GOLD</small>
+        </div>
+        <button class="storage-top-button" id="openStorageButton" type="button">
+          <span aria-hidden="true">▤</span> 보관함 <b id="storageCount">0</b>
+        </button>
+      </div>
+    </header>
+
+    <section class="intro" id="top">
+      <p class="eyebrow">FORGE YOUR DESTINY</p>
+      <h1>검의 <span>한계</span>를 넘어라.</h1>
+      <p class="intro-copy">1-sword에서 시작해, 더 높은 경지에 도전하세요.</p>
+    </section>
+
+    <section class="sword-area" aria-label="현재 보유한 검">
+      <div class="side-label side-left">
+        <span class="side-line"></span>
+        <span>YOUR WEAPON</span>
+      </div>
+      <div class="sword-card" id="swordCard">
+        <div class="card-topline">
+          <span class="tier-badge" id="tierBadge">TIER 01</span>
+          <span class="current-tag"><i></i> CURRENT SWORD</span>
+        </div>
+        <div class="sword-stage" id="swordStage" data-sword="plain">
+          <div class="sword-orbit orbit-a"></div>
+          <div class="sword-orbit orbit-b"></div>
+          <div class="sword-glow"></div>
+          <div class="sword-rays"></div>
+          <img id="swordImage" class="sword-image" src="assets/swords/1-sword.png" alt="1-sword" draggable="false">
+          <div class="image-fallback" id="imageFallback" aria-hidden="true">
+            <span class="fallback-sword">⚔</span>
+            <small>검 이미지를 추가해 주세요</small>
+          </div>
+          <span class="stage-star star-a">✦</span>
+          <span class="stage-star star-b">✧</span>
+          <span class="stage-star star-c">✦</span>
+        </div>
+        <div class="sword-info">
+          <div class="sword-title-row">
+            <div>
+              <p class="sword-kicker">CURRENT WEAPON</p>
+              <h2 id="swordName">1-sword</h2>
+            </div>
+            <div class="sword-value">
+              <small>판매 가격</small>
+              <strong><span>✦</span> <b id="salePrice">25</b></strong>
+            </div>
+          </div>
+          <p class="sword-description" id="swordDescription">어디서나 볼 수 있는 평범한 검. 모든 여정은 여기서 시작된다.</p>
+          <div class="sword-stats">
+            <div class="stat-item">
+              <span>등급</span>
+              <strong id="tierText">1단계</strong>
+            </div>
+            <div class="stat-item">
+              <span>강화 성공률</span>
+              <strong id="successRate">80%</strong>
+            </div>
+            <div class="stat-item">
+              <span>보관 개수</span>
+              <strong id="storedThisCount">0개</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="side-label side-right">
+        <span>ASCEND</span>
+        <span class="side-line"></span>
+      </div>
+    </section>
+
+    <section class="action-panel" aria-label="검 관리">
+      <div class="action-heading">
+        <div>
+          <p class="eyebrow">CHOOSE YOUR PATH</p>
+          <h2>어떻게 할까?</h2>
+        </div>
+        <p class="rule-note">강화 실패 시 현재 검은 유지됩니다.</p>
+      </div>
+      <div class="action-buttons">
+        <button class="action-button sell-button" id="sellButton" type="button">
+          <span class="button-icon">◈</span>
+          <span class="button-text"><strong>판매하기</strong><small>골드를 획득하고 새 검 시작</small></span>
+          <span class="button-arrow">›</span>
+        </button>
+        <button class="action-button store-button" id="storeButton" type="button">
+          <span class="button-icon">▣</span>
+          <span class="button-text"><strong>보관하기</strong><small>보관함에 검을 안전하게 저장</small></span>
+          <span class="button-arrow">›</span>
+        </button>
+        <button class="action-button enhance-button" id="enhanceButton" type="button">
+          <span class="button-icon">✧</span>
+          <span class="button-text"><strong>강화 시도</strong><small id="enhanceSubtext">성공률 80% · 다음 단계에 도전</small></span>
+          <span class="button-arrow">›</span>
+        </button>
+      </div>
+      <p class="system-message" id="systemMessage" role="status" aria-live="polite">당신의 첫 번째 검입니다. 어디까지 성장시킬 수 있을까요?</p>
+    </section>
+
+    <section class="log-panel">
+      <div class="log-heading">
+        <h3>ADVENTURE LOG</h3>
+        <span>최근 기록</span>
+      </div>
+      <div class="log-list" id="logList">
+        <p class="empty-log">아직 기록이 없습니다. 첫 번째 행동을 시작해 보세요.</p>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <span>ASCENSION THE SWORD</span>
+      <span>YOUR JOURNEY BEGINS WITH ONE SWORD.</span>
+    </footer>
+  </main>
+
+  <div class="modal-backdrop" id="storageModal" aria-hidden="true">
+    <section class="storage-modal" role="dialog" aria-modal="true" aria-labelledby="storageTitle">
+      <div class="modal-heading">
+        <div>
+          <p class="eyebrow">YOUR COLLECTION</p>
+          <h2 id="storageTitle">검 보관함</h2>
+        </div>
+        <button class="close-modal" id="closeStorageButton" type="button" aria-label="보관함 닫기">×</button>
+      </div>
+      <p class="modal-description">보관한 검을 선택하면 현재 검과 교체됩니다. 장착 중인 검은 보관함에 들어갑니다.</p>
+      <div class="storage-list" id="storageList"></div>
+      <p class="storage-empty" id="storageEmpty">아직 보관한 검이 없습니다.</p>
+    </section>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script type="module" src="script.js"></script>
+</body>
+</html>
