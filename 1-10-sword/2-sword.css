@@ -1,0 +1,4 @@
+/* 2-sword visual theme */
+#swordStage[data-sword="decent"] .sword-glow { width: 205px; background: rgba(151, 102, 229, .3); }
+#swordStage[data-sword="decent"] .sword-orbit { border-color: rgba(194, 153, 255, .16); }
+#swordStage[data-sword="decent"] .sword-image { filter: drop-shadow(0 12px 20px rgba(0, 0, 0, .5)) drop-shadow(0 0 8px rgba(166, 111, 255, .12)); }
