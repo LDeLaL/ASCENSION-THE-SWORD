@@ -1,0 +1,5 @@
+/* 3-sword visual theme */
+#swordStage[data-sword="sturdy"] .sword-glow { width: 235px; height: 245px; background: rgba(135, 77, 218, .38); }
+#swordStage[data-sword="sturdy"] .sword-orbit { width: 238px; height: 238px; border-color: rgba(195, 150, 255, .22); }
+#swordStage[data-sword="sturdy"] .sword-image { filter: drop-shadow(0 14px 23px rgba(0, 0, 0, .55)) drop-shadow(0 0 12px rgba(154, 100, 243, .25)); }
+#swordStage[data-sword="sturdy"] .stage-star { color: #e0c8ff; text-shadow: 0 0 15px #bb8cff; }
