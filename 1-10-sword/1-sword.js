@@ -1,6 +1,6 @@
 export const sword = {
   id: "plain",
-  name: "1-sword",
+  name: "평범한 검",
   tier: 1,
   tierLabel: "TIER 01",
   description: "어디서나 볼 수 있는 검, 매우 평범하다.",
