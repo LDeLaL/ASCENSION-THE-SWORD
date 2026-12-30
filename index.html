@@ -13,6 +13,7 @@
   <link rel="stylesheet" href="1-10-sword/1-sword.css">
   <link rel="stylesheet" href="1-10-sword/2-sword.css">
   <link rel="stylesheet" href="1-10-sword/3-sword.css">
+  <link rel="stylesheet" href="1-10-sword/4-sword.css">
 </head>
 <body>
   <div class="ambient ambient-one"></div>
@@ -32,7 +33,7 @@
         <div class="wallet" title="보유 골드">
           <span class="coin-icon">✦</span>
           <span id="goldValue">0</span>
-          <small>GOLD</small>
+          <small>내 돈</small>
         </div>
         <button class="storage-top-button" id="openStorageButton" type="button">
           <span aria-hidden="true">▤</span> 보관함 <b id="storageCount">0</b>
@@ -70,6 +71,22 @@
           <span class="stage-star star-b">✧</span>
           <span class="stage-star star-c">✦</span>
         </div>
+        <section class="chance-panel" aria-label="강화 확률">
+          <div class="chance-heading">
+            <strong>강화 확률</strong>
+            <span id="chanceSummary">성공 100% · 초월 0% · 실패 0%</span>
+          </div>
+          <div class="chance-track" id="chanceTrack" role="img" aria-label="강화 성공, 초월, 실패 확률">
+            <span class="chance-segment chance-success" id="successBar"></span>
+            <span class="chance-segment chance-transcend" id="transcendBar"></span>
+            <span class="chance-segment chance-fail" id="failBar"></span>
+          </div>
+          <div class="chance-legend">
+            <div class="chance-legend-item"><i class="legend-success"></i><span>성공</span><strong id="successRate">100%</strong></div>
+            <div class="chance-legend-item"><i class="legend-transcend"></i><span>초월</span><strong id="transcendRate">0%</strong></div>
+            <div class="chance-legend-item"><i class="legend-fail"></i><span>실패</span><strong id="failRate">0%</strong></div>
+          </div>
+        </section>
         <div class="sword-info">
           <div class="sword-title-row">
             <div>
@@ -88,8 +105,12 @@
               <strong id="tierText">1단계</strong>
             </div>
             <div class="stat-item">
-              <span>강화 성공률</span>
-              <strong id="successRate">80%</strong>
+              <span>강화 비용</span>
+              <strong id="enhanceCost">10G</strong>
+            </div>
+            <div class="stat-item">
+              <span>성공 확률</span>
+              <strong id="successRateCompact">100%</strong>
             </div>
             <div class="stat-item">
               <span>보관 개수</span>
@@ -110,7 +131,7 @@
           <p class="eyebrow">CHOOSE YOUR PATH</p>
           <h2>어떻게 할까?</h2>
         </div>
-        <p class="rule-note">강화 실패 시 현재 검은 유지됩니다.</p>
+        <p class="rule-note">강화 시도 시 비용이 소모됩니다. 실패해도 검은 유지됩니다.</p>
       </div>
       <div class="action-buttons">
         <button class="action-button sell-button" id="sellButton" type="button">
@@ -157,7 +178,7 @@
         </div>
         <button class="close-modal" id="closeStorageButton" type="button" aria-label="보관함 닫기">×</button>
       </div>
-      <p class="modal-description">보관한 검을 선택하면 현재 검과 교체됩니다. 장착 중인 검은 보관함에 들어갑니다.</p>
+      <p class="modal-description">보관한 검을 한눈에 확인할 수 있습니다. 검의 이름과 설명, 보관 수량이 표시됩니다.</p>
       <div class="storage-list" id="storageList"></div>
       <p class="storage-empty" id="storageEmpty">아직 보관한 검이 없습니다.</p>
     </section>
