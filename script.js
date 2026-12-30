@@ -17,12 +17,12 @@ const ui = {
   successBar: $("#successBar"), transcendBar: $("#transcendBar"), failBar: $("#failBar"),
   chanceSummary: $("#chanceSummary"), storedThisCount: $("#storedThisCount"),
   sell: $("#sellButton"), store: $("#storeButton"), enhance: $("#enhanceButton"),
-  enhanceSubtext: $("#enhanceSubtext"), message: $("#systemMessage"), log: $("#logList"),
+  enhanceSubtext: $("#enhanceSubtext"), message: $("#systemMessage"),
   modal: $("#storageModal"), storageList: $("#storageList"), storageEmpty: $("#storageEmpty"),
   toast: $("#toast")
 };
 
-const defaultState = () => ({ currentSwordId: "plain", gold: 0, inventory: [], logs: [] });
+const defaultState = () => ({ currentSwordId: "plain", gold: 0, inventory: [] });
 let state = loadState();
 let toastTimer = null;
 
@@ -41,8 +41,7 @@ function loadState() {
     return {
       currentSwordId,
       gold: Math.max(0, Math.floor(Number(parsed.gold) || 0)),
-      inventory: safeInventory,
-      logs: Array.isArray(parsed.logs) ? parsed.logs.filter((line) => typeof line === "string").slice(0, 6) : []
+      inventory: safeInventory
     };
   } catch (error) {
     console.warn("Save data could not be loaded. A new game will start.", error);
@@ -73,11 +72,6 @@ function addToInventory(swordId) {
   else state.inventory.push({ swordId, count: 1 });
 }
 
-function addLog(message) {
-  const time = new Intl.DateTimeFormat("ko-KR", { hour: "2-digit", minute: "2-digit", hour12: false }).format(new Date());
-  state.logs.unshift(`${time}|${message}`);
-  state.logs = state.logs.slice(0, 6);
-}
 
 function setMessage(message) {
   ui.message.textContent = message;
@@ -110,7 +104,7 @@ function renderChance(sword) {
   ui.chanceSummary.textContent = hasUpgrade
     ? `성공 ${formatRate(success)} · 초월 ${formatRate(transcend)} · 실패 ${formatRate(fail)}`
     : "최고 단계 · 더 이상 강화할 수 없음";
-  ui.cost.textContent = `${sword.enhanceCost}G`;
+  ui.cost.textContent = (sword.nextSwordId || sword.transcendSwordId) ? `${sword.enhanceCost}G` : "MAX";
 }
 
 function render() {
@@ -135,36 +129,17 @@ function render() {
 
   ui.enhance.disabled = !canEnhance || !enoughGold;
   if (!canEnhance) {
-    ui.enhanceSubtext.textContent = `최고 단계 · 강화 불가 (기준 비용 ${sword.enhanceCost}G)`;
+    ui.enhanceSubtext.textContent = "최고 단계 · 더 이상 강화할 수 없습니다";
   } else if (!enoughGold) {
     ui.enhanceSubtext.textContent = `비용 ${sword.enhanceCost}G · 골드가 부족합니다`;
   } else {
     ui.enhanceSubtext.textContent = `비용 ${sword.enhanceCost}G · 성공 ${formatRate(sword.successRate)} · 초월 ${formatRate(sword.transcendRate)}`;
   }
 
-  renderLogs();
   if (ui.modal.classList.contains("open")) renderInventory();
   saveState();
 }
 
-function renderLogs() {
-  if (state.logs.length === 0) {
-    ui.log.innerHTML = '<p class="empty-log">아직 기록이 없습니다. 첫 번째 행동을 시작해 보세요.</p>';
-    return;
-  }
-  ui.log.replaceChildren();
-  for (const entry of state.logs) {
-    const [time, ...messageParts] = entry.split("|");
-    const row = document.createElement("div");
-    row.className = "log-item";
-    const timeNode = document.createElement("time");
-    timeNode.textContent = time;
-    const textNode = document.createElement("span");
-    textNode.textContent = messageParts.join("|");
-    row.append(timeNode, textNode);
-    ui.log.append(row);
-  }
-}
 
 function renderInventory() {
   ui.storageList.replaceChildren();
@@ -212,18 +187,16 @@ function sellCurrentSword() {
   const sword = currentSword();
   state.gold += sword.price;
   state.currentSwordId = "plain";
-  addLog(`${sword.name} 판매 · +${sword.price}G`);
   setMessage(`${sword.name}을(를) 판매했습니다. 새 1-sword를 받았습니다.`);
   render();
   animateSword();
-  showToast(`+${sword.price} GOLD 획득!`);
+  showToast(sword.price > 0 ? `+${sword.price} GOLD 획득!` : "판매 완료 · +0 GOLD");
 }
 
 function storeCurrentSword() {
   const sword = currentSword();
   addToInventory(sword.id);
   state.currentSwordId = "plain";
-  addLog(`${sword.name} 보관함에 저장`);
   setMessage(`${sword.name}을(를) 보관했습니다. 새 1-sword로 다시 시작합니다.`);
   render();
   animateSword();
@@ -254,7 +227,6 @@ function enhanceCurrentSword() {
       return;
     }
     state.currentSwordId = nextSword.id;
-    addLog(`강화 성공 · ${nextSword.name} 획득 · -${sword.enhanceCost}G`);
     setMessage(`강화 성공! ${nextSword.name}(으)로 성장했습니다. (-${sword.enhanceCost}G)`);
     showToast(`강화 성공! ${nextSword.name}`);
   } else if (roll < transcendLimit && sword.transcendSwordId) {
@@ -266,11 +238,12 @@ function enhanceCurrentSword() {
       return;
     }
     state.currentSwordId = ascended.id;
-    addLog(`초월 성공 · ${ascended.name} 획득 · -${sword.enhanceCost}G`);
-    setMessage(`초월 성공! 두 단계를 뛰어넘어 ${ascended.name}(으)로 진화했습니다! (-${sword.enhanceCost}G)`);
+    const tierJump = ascended.tier - sword.tier;
+    setMessage(tierJump > 1
+      ? `초월 성공! 두 단계를 뛰어넘어 ${ascended.name}(으)로 진화했습니다! (-${sword.enhanceCost}G)`
+      : `초월 판정 성공! ${ascended.name}을(를) 획득했습니다. (-${sword.enhanceCost}G)`);
     showToast(`✦ 초월 성공! ${ascended.name} ✦`);
   } else {
-    addLog(`${sword.name} 강화 실패 · 검 유지 · -${sword.enhanceCost}G`);
     setMessage(`강화에 실패했습니다. 검은 그대로 유지됩니다. (-${sword.enhanceCost}G)`);
     showToast("강화 실패… 검은 안전하게 유지됐습니다.");
   }
