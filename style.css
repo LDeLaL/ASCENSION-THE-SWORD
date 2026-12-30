@@ -1524,3 +1524,39 @@ button { font: inherit; }
   .enhance-button { min-height: 62px; padding: 8px 12px; }
   .sell-button, .store-button { min-height: 56px; padding: 7px 10px; }
 }
+
+/* === Uniform gentle enlargement: preserve layout and relative proportions ===
+   Scale the complete desktop interface as one unit so text, buttons, HUD,
+   sword artwork and card details all grow by the same ratio. The scale is
+   capped by viewport height to keep the full interface inside the screen. */
+@media (min-width: 761px) and (min-height: 640px) and (max-height: 799px) {
+  .game-shell {
+    transform: scale(1.02);
+    transform-origin: top center;
+  }
+}
+
+@media (min-width: 761px) and (min-height: 800px) and (max-height: 950px) {
+  .game-shell {
+    transform: scale(1.01);
+    transform-origin: top center;
+  }
+}
+
+@media (min-width: 761px) and (min-height: 951px) {
+  .game-shell {
+    transform: scale(1.025);
+    transform-origin: top center;
+  }
+}
+
+/* Apply the same gentle scale to the storage dialog and toast feedback. */
+@media (min-width: 761px) and (min-height: 640px) and (max-height: 799px) {
+  .storage-modal, .toast { scale: 1.02; }
+}
+@media (min-width: 761px) and (min-height: 800px) and (max-height: 950px) {
+  .storage-modal, .toast { scale: 1.01; }
+}
+@media (min-width: 761px) and (min-height: 951px) {
+  .storage-modal, .toast { scale: 1.025; }
+}
