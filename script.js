@@ -22,7 +22,7 @@ const ui = {
   toast: $("#toast")
 };
 
-const defaultState = () => ({ currentSwordId: "plain", gold: 0, inventory: [] });
+const defaultState = () => ({ currentSwordId: "plain", gold: 500, inventory: [] });
 let state = loadState();
 let toastTimer = null;
 
