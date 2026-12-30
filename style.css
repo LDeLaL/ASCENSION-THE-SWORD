@@ -140,7 +140,7 @@ button { font: inherit; }
   .game-shell { width: min(100% - 28px, 600px); padding-top: 17px; }
   .intro { margin-top: 36px; }
   .sword-area { display: block; }
-  .side-label { display: none; }
+  .side-label { visibility: hidden; }
   .sword-stage { height: 285px; }
   .sword-image { height: 250px; }
   .action-buttons { grid-template-columns: 1fr; }
@@ -1559,4 +1559,141 @@ button { font: inherit; }
 }
 @media (min-width: 761px) and (min-height: 951px) {
   .storage-modal, .toast { scale: 1.025; }
+}
+
+/* === Larger full-screen presentation: use more of the available viewport ===
+   Keep the established layout and scale every visible desktop element together.
+   The wider card makes better use of large monitors; viewport-based scaling is
+   deliberately conservative at laptop heights so controls never get clipped. */
+@media (min-width: 761px) {
+  .game-shell {
+    width: min(1640px, calc(100% - 64px));
+    transform-origin: top center;
+  }
+
+  .sword-area {
+    grid-template-columns:
+      minmax(0, 1fr)
+      minmax(0, min(1520px, calc(100vw - 144px)))
+      minmax(0, 1fr);
+    gap: clamp(16px, 2vw, 32px);
+  }
+
+  .action-panel {
+    width: min(1520px, calc(100vw - 144px));
+  }
+
+  /* Preserve a comfortable sword stage at laptop height, then let it grow. */
+  .sword-stage { height: clamp(180px, 30vh, 380px); }
+  .sword-image {
+    height: clamp(158px, 22vh, 280px);
+    max-height: 280px;
+  }
+  .sword-orbit { width: min(30vh, 290px); height: min(30vh, 290px); }
+  .orbit-b { width: min(36vh, 340px); height: min(36vh, 340px); }
+  .sword-glow { width: min(24vh, 220px); height: min(27vh, 245px); }
+  .sword-rays { width: min(38vh, 360px); height: min(38vh, 360px); }
+}
+
+/* Laptop-height screens: fill more of the width while protecting the bottom row. */
+@media (min-width: 761px) and (min-height: 651px) and (max-height: 740px) {
+  .game-shell { transform: scale(1.03); }
+  .sword-stage { height: 180px; }
+  .sword-image { height: 158px; }
+}
+
+@media (min-width: 761px) and (min-height: 741px) and (max-height: 820px) {
+  .game-shell { transform: scale(1.045); }
+  .sword-stage { height: 188px; }
+  .sword-image { height: 164px; }
+}
+
+/* Around 900px tall, the page already uses nearly the full height. */
+@media (min-width: 761px) and (min-height: 821px) and (max-height: 950px) {
+  .game-shell { transform: scale(1.01); }
+}
+
+/* Taller monitors have genuine spare vertical room, so enlarge the whole UI more. */
+@media (min-width: 761px) and (min-height: 951px) and (max-height: 1100px) {
+  .game-shell { transform: scale(1.02); }
+  .sword-stage { height: clamp(300px, 34vh, 370px); }
+  .sword-image { height: clamp(220px, 25vh, 280px); max-height: 280px; }
+}
+
+@media (min-width: 761px) and (min-height: 1101px) {
+  .game-shell { transform: scale(1.06); }
+  .sword-stage { height: clamp(370px, 36vh, 420px); }
+  .sword-image { height: clamp(260px, 25vh, 290px); max-height: 290px; }
+}
+
+/* Very short desktop windows: prioritize keeping every control visible. */
+@media (min-width: 761px) and (max-height: 650px) {
+  .game-shell { transform: none; }
+  .sword-area {
+    grid-template-columns: minmax(0, 1fr) minmax(0, min(1240px, calc(100vw - 144px))) minmax(0, 1fr);
+  }
+  .action-panel { width: min(1240px, calc(100vw - 144px)); }
+}
+
+
+/* Taller desktops: spend the extra vertical room on a larger sword showcase. */
+@media (min-width: 761px) and (min-height: 951px) {
+  .sword-stage { height: clamp(315px, 39vh, 440px); }
+  .sword-image { height: clamp(230px, 26vh, 300px); max-height: 300px; }
+  .sword-orbit { width: min(32vh, 330px); height: min(32vh, 330px); }
+  .orbit-b { width: min(38vh, 390px); height: min(38vh, 390px); }
+  .sword-glow { width: min(26vh, 250px); height: min(29vh, 280px); }
+  .sword-rays { width: min(40vh, 410px); height: min(40vh, 410px); }
+}
+
+
+/* Keep the decorative side labels from being squeezed by the enlarged card. */
+@media (min-width: 761px) and (max-width: 1750px) {
+  .side-label { visibility: hidden; }
+}
+
+/* Scale the storage dialog and feedback to match the enlarged desktop interface. */
+@media (min-width: 761px) and (min-height: 651px) and (max-height: 740px) {
+  .storage-modal, .toast { scale: 1.03; }
+}
+@media (min-width: 761px) and (min-height: 741px) and (max-height: 820px) {
+  .storage-modal, .toast { scale: 1.045; }
+}
+@media (min-width: 761px) and (min-height: 821px) and (max-height: 950px) {
+  .storage-modal, .toast { scale: 1.012; }
+}
+@media (min-width: 761px) and (min-height: 951px) and (max-height: 1100px) {
+  .storage-modal, .toast { scale: 1.04; }
+}
+@media (min-width: 761px) and (min-height: 1101px) {
+  .storage-modal, .toast { scale: 1.08; }
+}
+
+
+/* Compress only the sword stage on unusually short desktop windows. */
+@media (min-width: 761px) and (min-height: 621px) and (max-height: 650px) {
+  .sword-stage { height: 150px; }
+  .sword-image { height: 132px; }
+  .system-message { margin-top: 2px; min-height: 24px; padding-top: 2px; padding-bottom: 2px; }
+}
+@media (min-width: 761px) and (max-height: 620px) {
+  .sword-stage { height: 140px; }
+  .sword-image { height: 122px; }
+  .system-message { margin-top: 1px; min-height: 22px; padding-top: 1px; padding-bottom: 1px; }
+}
+
+@media (min-width: 761px) and (min-height: 821px) and (max-height: 950px) {
+  .storage-modal, .toast { scale: 1.01; }
+}
+@media (min-width: 761px) and (min-height: 951px) and (max-height: 1100px) {
+  .storage-modal, .toast { scale: 1.02; }
+}
+@media (min-width: 761px) and (min-height: 1101px) {
+  .storage-modal, .toast { scale: 1.06; }
+}
+
+
+/* The side labels are decorative; keep the enlarged sword card uncluttered. */
+@media (min-width: 761px) {
+  .side-label { visibility: hidden; }
 }
