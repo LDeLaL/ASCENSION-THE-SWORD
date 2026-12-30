@@ -489,3 +489,210 @@ button { font: inherit; }
   .system-message { min-height: 34px; margin-top: 6px; padding-top: 6px; padding-bottom: 6px; }
   .footer { margin-top: 9px; padding-top: 6px; }
 }
+
+/* === Desktop viewport layout: gold left, storage right, no page scrolling === */
+@media (min-width: 761px) {
+  html, body {
+    height: 100%;
+    overflow: hidden;
+  }
+
+  .game-shell {
+    width: min(1400px, calc(100% - 64px));
+    height: 100vh;
+    height: 100dvh;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    padding: 8px 0 7px;
+    overflow: hidden;
+  }
+
+  /* Keep the logo centered and place the two HUD controls at opposite edges. */
+  .topbar {
+    position: relative;
+    flex: 0 0 44px;
+    min-height: 44px;
+    justify-content: center;
+    gap: 0;
+  }
+  .brand {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    gap: 10px;
+  }
+  .brand-mark { width: 38px; height: 38px; font-size: 23px; }
+  .brand-copy strong { font-size: 19px; }
+  .brand-copy small { font-size: 9px; }
+  .top-actions { display: contents; }
+  .wallet {
+    position: absolute;
+    top: 50%;
+    left: 0;
+    transform: translateY(-50%);
+    min-height: 42px;
+    gap: 9px;
+    padding: 0 14px;
+    font-size: 21px;
+  }
+  .wallet small { font-size: 10px; }
+  .coin-icon { font-size: 18px; }
+  .storage-top-button {
+    position: absolute;
+    top: 50%;
+    right: 0;
+    transform: translateY(-50%);
+    min-height: 42px;
+    gap: 9px;
+    padding: 0 14px;
+    font-size: 13px;
+  }
+  .storage-top-button b { min-width: 21px; height: 21px; font-size: 12px; }
+
+  /* Pull the main content upward and let the weapon stage use the free space. */
+  .intro {
+    flex: 0 0 auto;
+    margin: clamp(5px, 1.1vh, 12px) 0 clamp(5px, .9vh, 9px);
+  }
+  .intro .eyebrow { margin-bottom: 3px; font-size: 10px; }
+  .intro h1 { font-size: clamp(29px, 3.1vw, 39px); }
+  .intro-copy { margin-top: 4px; font-size: 12px; }
+
+  .sword-area {
+    flex: 1 1 0;
+    min-height: 0;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 820px) minmax(0, 1fr);
+    gap: clamp(10px, 1.8vw, 25px);
+    align-items: stretch;
+  }
+  .sword-card {
+    height: 100%;
+    min-height: 0;
+    display: grid;
+    grid-template-rows: minmax(0, 1fr) auto auto;
+    border-radius: 20px;
+  }
+  .card-topline { top: 12px; left: 20px; right: 20px; }
+  .tier-badge { padding: 5px 9px; font-size: 11px; }
+  .current-tag { font-size: 9px; }
+  .sword-stage {
+    height: auto;
+    min-height: 0;
+  }
+  .sword-orbit { width: min(27vh, 220px); height: min(27vh, 220px); }
+  .orbit-b { width: min(35vh, 285px); height: min(35vh, 285px); }
+  .sword-glow { width: min(23vh, 180px); height: min(27vh, 210px); }
+  .sword-rays { width: min(37vh, 300px); height: min(37vh, 300px); }
+  .sword-image {
+    height: 88%;
+    max-height: min(31vh, 260px);
+    max-width: 72%;
+  }
+
+  .chance-panel { padding: 8px 25px 9px; }
+  .chance-heading { margin-bottom: 6px; }
+  .chance-heading strong { font-size: 13px; }
+  .chance-heading span { font-size: 10px; }
+  .chance-track { height: 13px; }
+  .chance-legend { gap: 7px; margin-top: 6px; }
+  .chance-legend-item { gap: 6px; font-size: 11px; }
+  .chance-legend-item i { width: 8px; height: 8px; flex-basis: 8px; }
+  .chance-legend-item strong { font-size: 13px; }
+
+  .sword-info { padding: 11px 25px 12px; }
+  .sword-kicker { font-size: 9px; }
+  .sword-title-row h2 { font-size: 24px; }
+  .sword-value small { font-size: 10px; }
+  .sword-value strong { font-size: 19px; }
+  .sword-description { margin: 5px 0 7px; font-size: 12px; line-height: 1.35; }
+  .sword-stats { padding-top: 7px; }
+  .stat-item { gap: 3px; padding-left: 13px; }
+  .stat-item span { font-size: 10px; }
+  .stat-item strong { font-size: 12px; }
+
+  .side-label { font-size: 10px; }
+  .side-line { width: 27px; }
+
+  .action-panel {
+    flex: 0 0 auto;
+    width: min(820px, 100%);
+    margin: 9px auto 0;
+  }
+  .action-heading { margin-bottom: 6px; }
+  .action-heading .eyebrow { margin-bottom: 1px; font-size: 9px; }
+  .action-heading h2 { font-size: 20px; }
+  .rule-note { font-size: 10px; }
+  .action-buttons { gap: 10px; }
+  .action-button { min-height: 62px; gap: 9px; padding: 8px 12px; border-radius: 10px; }
+  .button-icon { flex-basis: 34px; width: 34px; height: 34px; font-size: 19px; }
+  .button-text { gap: 3px; }
+  .button-text strong { font-size: 13px; }
+  .button-text small { font-size: 9px; }
+  .button-arrow { font-size: 21px; }
+  .system-message { min-height: 30px; margin-top: 6px; padding: 5px 10px; font-size: 10px; }
+
+  .footer {
+    flex: 0 0 auto;
+    margin-top: 7px;
+    padding-top: 5px;
+    font-size: 9px;
+  }
+}
+
+/* Short desktop windows: tighten secondary details before anything gets clipped. */
+@media (min-width: 761px) and (max-height: 650px) {
+  .game-shell { padding-top: 4px; padding-bottom: 4px; }
+  .topbar { flex-basis: 36px; min-height: 36px; }
+  .brand-mark { width: 31px; height: 31px; font-size: 19px; }
+  .brand-copy strong { font-size: 16px; }
+  .brand-copy small { font-size: 8px; }
+  .wallet, .storage-top-button { min-height: 34px; padding: 0 10px; }
+  .wallet { font-size: 18px; }
+  .wallet small { font-size: 9px; }
+  .coin-icon { font-size: 15px; }
+  .storage-top-button { font-size: 11px; }
+  .storage-top-button b { min-width: 18px; height: 18px; font-size: 10px; }
+  .intro { margin: 2px 0 3px; }
+  .intro .eyebrow { display: none; }
+  .intro h1 { font-size: 26px; }
+  .intro-copy { display: none; }
+  .card-topline { top: 7px; left: 13px; right: 13px; }
+  .tier-badge { padding: 3px 7px; font-size: 9px; }
+  .current-tag { font-size: 8px; }
+  .chance-panel { padding: 5px 16px 6px; }
+  .chance-heading { margin-bottom: 4px; }
+  .chance-heading strong { font-size: 11px; }
+  .chance-heading span { font-size: 9px; }
+  .chance-track { height: 9px; }
+  .chance-legend { margin-top: 4px; gap: 4px; }
+  .chance-legend-item { font-size: 9px; gap: 4px; }
+  .chance-legend-item i { width: 6px; height: 6px; flex-basis: 6px; }
+  .chance-legend-item strong { font-size: 10px; }
+  .sword-info { padding: 7px 16px 8px; }
+  .sword-title-row h2 { font-size: 19px; }
+  .sword-value strong { font-size: 16px; }
+  .sword-description { margin: 3px 0 4px; font-size: 10px; }
+  .sword-stats { padding-top: 4px; }
+  .stat-item { gap: 2px; padding-left: 9px; }
+  .stat-item span { font-size: 8px; }
+  .stat-item strong { font-size: 10px; }
+  .action-panel { margin-top: 5px; }
+  .action-heading { margin-bottom: 3px; }
+  .action-heading .eyebrow { display: none; }
+  .action-heading h2 { font-size: 17px; }
+  .rule-note { display: none; }
+  .action-button { min-height: 48px; padding: 5px 9px; }
+  .button-icon { flex-basis: 27px; width: 27px; height: 27px; font-size: 16px; }
+  .button-text strong { font-size: 11px; }
+  .button-text small { font-size: 8px; }
+  .system-message { min-height: 23px; margin-top: 4px; padding: 3px 8px; font-size: 9px; }
+  .footer { display: none; }
+}
+
+@media (min-width: 761px) and (max-height: 500px) {
+  .intro { display: none; }
+  .action-button { min-height: 42px; }
+  .system-message { display: none; }
+}
