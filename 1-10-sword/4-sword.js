@@ -1,14 +1,13 @@
-// 초월로 획득하는 4단계 검 데이터.
-// 현재 4단계 전용 이미지가 없으므로 3-sword 이미지를 임시로 사용합니다.
+// 4단계 검: 나무꾼의 검
 export const sword = {
   id: "ascended",
-  name: "4-sword",
+  name: "나무꾼의 검",
   tier: 4,
-  tierLabel: "TIER 04 · TRANSCENDED",
-  description: "초월을 통해 두 단계를 뛰어넘어 도달한 검. 전용 이미지는 추후 교체할 수 있다.",
-  image: "sword-images/3-sword.png",
-  price: 320,
-  enhanceCost: 40,
+  tierLabel: "TIER 04 · WOODCUTTER",
+  description: "나무꾼의 손길이 깃든 묵직한 검. 투박한 손잡이와 잎 장식이 소박한 개성을 더한다.",
+  image: "sword-images/4-sword.png",
+  price: 50,
+  enhanceCost: 0,
   successRate: 0,
   transcendRate: 0,
   failRate: 0,
