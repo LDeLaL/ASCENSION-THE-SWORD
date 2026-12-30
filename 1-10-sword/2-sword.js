@@ -6,6 +6,10 @@ export const sword = {
   description: "평범한 검보다 균형이 잘 잡혀 있어 쓰기에 좋아 보인다.",
   image: "sword-images/2-sword.png",
   price: 80,
-  successRate: 0.45,
-  nextSwordId: "sturdy"
+  enhanceCost: 20,
+  successRate: 95,
+  transcendRate: 0.5,
+  failRate: 4.5,
+  nextSwordId: "sturdy",
+  transcendSwordId: "ascended"
 };
