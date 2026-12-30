@@ -1697,3 +1697,117 @@ button { font: inherit; }
 @media (min-width: 761px) {
   .side-label { visibility: hidden; }
 }
+
+
+/* === Final slight enlargement: fill desktop view without page scrolling ===
+   Use a small desktop zoom and compensate the shell height by the same ratio.
+   The sword card and action panel share one centered width, while the sword
+   stage stays flexible so the controls and footer remain inside the viewport.
+   Mobile layout is intentionally unchanged. */
+@media (min-width: 761px) {
+  html, body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+  }
+
+  .game-shell {
+    width: min(1640px, calc(100% - 32px));
+    height: calc(100dvh / 1.04);
+    zoom: 1.04;
+    transform: none;
+  }
+
+  .side-label {
+    display: none;
+  }
+
+  .sword-area {
+    width: calc(100% - 32px);
+    margin: 0 auto;
+    flex: 1 1 auto;
+    min-height: 0;
+    align-items: stretch;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .sword-card {
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    grid-template-rows: minmax(0, 1fr) auto auto;
+  }
+
+  .sword-stage {
+    height: auto;
+    min-height: 0;
+  }
+
+  .action-panel {
+    width: calc(100% - 32px);
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .storage-modal,
+  .toast {
+    scale: 1.04;
+  }
+}
+
+/* A little less enlargement on short windows keeps the lower controls visible. */
+@media (min-width: 761px) and (max-height: 820px) and (min-height: 651px) {
+  .game-shell {
+    height: calc(100dvh / 1.045);
+    zoom: 1.045;
+  }
+  .storage-modal,
+  .toast {
+    scale: 1.045;
+  }
+}
+
+@media (min-width: 761px) and (max-height: 650px) {
+  .game-shell {
+    height: calc(100dvh / 1.02);
+    zoom: 1.02;
+  }
+  .storage-modal,
+  .toast {
+    scale: 1.02;
+  }
+}
+
+/* Taller displays can use a touch more of their spare vertical space. */
+@media (min-width: 761px) and (min-height: 821px) and (max-height: 950px) {
+  .game-shell {
+    height: calc(100dvh / 1.04);
+    zoom: 1.04;
+  }
+  .storage-modal,
+  .toast {
+    scale: 1.04;
+  }
+}
+
+@media (min-width: 761px) and (min-height: 951px) and (max-height: 1100px) {
+  .game-shell {
+    height: calc(100dvh / 1.05);
+    zoom: 1.05;
+  }
+  .storage-modal,
+  .toast {
+    scale: 1.05;
+  }
+}
+
+@media (min-width: 761px) and (min-height: 1101px) {
+  .game-shell {
+    height: calc(100dvh / 1.065);
+    zoom: 1.065;
+  }
+  .storage-modal,
+  .toast {
+    scale: 1.065;
+  }
+}
