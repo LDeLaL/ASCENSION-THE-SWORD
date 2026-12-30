@@ -1,6 +1,6 @@
 export const sword = {
   id: "sturdy",
-  name: "3-sword",
+  name: "단단한 검",
   tier: 3,
   tierLabel: "TIER 03",
   description: "단단한 재질로 만들어져 쉽게 흔들리지 않는다. 초반 단계의 든든한 검이다.",
