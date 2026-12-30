@@ -5,7 +5,7 @@ export const sword = {
   tierLabel: "TIER 01",
   description: "어디서나 볼 수 있는 검, 매우 평범하다.",
   image: "sword-images/1-sword.png",
-  price: 25,
+  price: 0,
   enhanceCost: 10,
   successRate: 100,
   transcendRate: 0,
