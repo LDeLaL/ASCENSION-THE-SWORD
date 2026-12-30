@@ -100,7 +100,7 @@ button { font: inherit; }
 .action-button { position: relative; display: flex; align-items: center; min-height: 77px; gap: 10px; padding: 12px 12px; overflow: hidden; text-align: left; border: 1px solid rgba(178, 143, 226, .19); border-radius: 11px; color: var(--text); background: linear-gradient(145deg, rgba(41, 29, 59, .86), rgba(25, 18, 37, .92)); cursor: pointer; transition: transform .18s ease, border-color .18s ease, background .18s ease, box-shadow .18s ease; }
 .action-button:hover:not(:disabled) { transform: translateY(-3px); border-color: rgba(198, 162, 255, .56); background: linear-gradient(145deg, rgba(65, 43, 91, .92), rgba(34, 23, 51, .96)); box-shadow: 0 10px 28px rgba(0, 0, 0, .2); }
 .action-button:active:not(:disabled) { transform: translateY(-1px) scale(.99); }
-.action-button:focus-visible, .storage-top-button:focus-visible, .close-modal:focus-visible, .equip-button:focus-visible { outline: 2px solid #c7a4ff; outline-offset: 3px; }
+.action-button:focus-visible, .storage-top-button:focus-visible, .close-modal:focus-visible { outline: 2px solid #c7a4ff; outline-offset: 3px; }
 .action-button:disabled { opacity: .45; cursor: not-allowed; filter: grayscale(.2); }
 .button-icon { display: grid; flex: 0 0 34px; width: 34px; height: 34px; place-items: center; border: 1px solid rgba(185, 147, 240, .21); border-radius: 9px; color: #d5b9ff; background: rgba(144, 94, 205, .13); font-size: 19px; }
 .button-text { display: grid; min-width: 0; gap: 4px; }
@@ -136,8 +136,6 @@ button { font: inherit; }
 .storage-entry .entry-info { min-width: 0; flex: 1; }
 .entry-info strong { display: block; font-size: 12px; font-weight: 400; }
 .entry-info small { color: #9e91ae; font-size: 10px; }
-.equip-button { padding: 7px 10px; border: 1px solid rgba(193, 154, 255, .32); border-radius: 7px; color: #e3d5f7; background: rgba(143, 92, 201, .15); cursor: pointer; font-size: 10px; white-space: nowrap; }
-.equip-button:hover { background: rgba(143, 92, 201, .3); }
 .storage-empty { display: none; padding: 28px 0; color: #8d829a; text-align: center; font-size: 12px; }
 .storage-empty.visible { display: block; }
 .toast { position: fixed; z-index: 20; bottom: 25px; left: 50%; max-width: calc(100vw - 32px); padding: 11px 17px; border: 1px solid rgba(192, 157, 248, .35); border-radius: 9px; color: #eee4ff; background: rgba(34, 22, 51, .96); box-shadow: 0 12px 40px rgba(0, 0, 0, .4); font-size: 12px; opacity: 0; transform: translate(-50%, 12px); pointer-events: none; transition: .25s ease; }
@@ -178,4 +176,144 @@ button { font: inherit; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}
+
+
+/* === Expanded interface, probability display and square inventory cards === */
+.game-shell { width: min(1240px, calc(100% - 64px)); padding-top: 34px; }
+.topbar { gap: 24px; }
+.brand { gap: 14px; }
+.brand-mark { width: 48px; height: 48px; font-size: 29px; }
+.brand-copy strong { font-size: 23px; }
+.brand-copy small { font-size: 11px; }
+.top-actions { gap: 14px; }
+.wallet, .storage-top-button { min-height: 54px; padding: 0 19px; border-radius: 12px; }
+.wallet { gap: 11px; font-size: 25px; }
+.wallet small { font-size: 12px; letter-spacing: .7px; }
+.coin-icon { font-size: 21px; }
+.storage-top-button { gap: 10px; font-size: 16px; }
+.storage-top-button b { min-width: 25px; height: 25px; font-size: 14px; }
+.intro { margin: 57px 0 27px; }
+.eyebrow { font-size: 13px; }
+.intro h1 { font-size: clamp(32px, 4.3vw, 46px); }
+.intro-copy { font-size: 15px; }
+.sword-area { grid-template-columns: 1fr minmax(0, 820px) 1fr; gap: 25px; }
+.side-label { font-size: 12px; }
+.side-line { width: 42px; }
+.sword-card { border-radius: 22px; }
+.card-topline { top: 20px; left: 24px; right: 24px; }
+.tier-badge { padding: 7px 12px; font-size: 13px; }
+.current-tag { font-size: 11px; }
+.sword-stage { height: 365px; }
+.sword-orbit { width: 250px; height: 250px; }
+.orbit-b { width: 330px; height: 330px; }
+.sword-glow { width: 205px; height: 245px; }
+.sword-rays { width: 345px; height: 345px; }
+.sword-image { height: 320px; }
+.sword-info { padding: 24px 30px 27px; }
+.sword-kicker { font-size: 11px; }
+.sword-title-row h2 { font-size: 29px; }
+.sword-value small { font-size: 12px; }
+.sword-value strong { font-size: 23px; }
+.sword-description { margin: 12px 0 19px; font-size: 15px; line-height: 1.6; }
+.sword-stats { grid-template-columns: repeat(4, minmax(0, 1fr)); padding-top: 16px; }
+.stat-item { gap: 6px; padding-left: 18px; }
+.stat-item span { font-size: 12px; }
+.stat-item strong { font-size: 15px; }
+.chance-panel { position: relative; z-index: 1; margin: 0; padding: 18px 30px 20px; border-top: 1px solid rgba(182, 151, 222, .13); border-bottom: 1px solid rgba(182, 151, 222, .13); background: rgba(9, 6, 16, .37); }
+.chance-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
+.chance-heading strong { color: #eee5fb; font-size: 15px; font-weight: 400; }
+.chance-heading span { color: #a99bb9; font-size: 12px; text-align: right; }
+.chance-track { display: flex; width: 100%; height: 20px; overflow: hidden; border: 1px solid rgba(221, 205, 246, .12); border-radius: 999px; background: rgba(255, 255, 255, .055); box-shadow: inset 0 2px 5px rgba(0, 0, 0, .28); }
+.chance-segment { display: block; height: 100%; transition: width .35s ease; }
+.chance-success { background: linear-gradient(90deg, #7540c7, #bd8cff); box-shadow: 0 0 13px rgba(168, 113, 255, .24); }
+.chance-transcend { background: linear-gradient(90deg, #2476d9, #72bdff); box-shadow: 0 0 13px rgba(75, 159, 255, .35); }
+.chance-fail { background: linear-gradient(90deg, #a92e48, #f06b7a); box-shadow: 0 0 13px rgba(233, 70, 97, .2); }
+.chance-legend { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 13px; }
+.chance-legend-item { display: flex; align-items: center; gap: 8px; color: #bdb2cc; font-size: 13px; }
+.chance-legend-item i { width: 10px; height: 10px; flex: 0 0 10px; border-radius: 3px; }
+.legend-success { background: #a876f4; }
+.legend-transcend { background: #4e9bf4; }
+.legend-fail { background: #dc5269; }
+.chance-legend-item strong { margin-left: auto; color: #f1e9fc; font: 700 15px Rajdhani, sans-serif; }
+.action-panel, .log-panel { width: min(820px, 100%); }
+.action-panel { margin-top: 34px; }
+.action-heading { margin-bottom: 16px; }
+.action-heading h2 { font-size: 23px; }
+.rule-note { font-size: 12px; }
+.action-buttons { gap: 13px; }
+.action-button { min-height: 92px; gap: 13px; padding: 15px 16px; border-radius: 13px; }
+.button-icon { flex-basis: 42px; width: 42px; height: 42px; font-size: 23px; }
+.button-text { gap: 6px; }
+.button-text strong { font-size: 15px; }
+.button-text small { font-size: 11px; }
+.button-arrow { font-size: 25px; }
+.system-message { min-height: 46px; margin-top: 14px; padding: 10px 15px; font-size: 13px; }
+.log-panel { margin-top: 26px; padding: 18px 21px; border-radius: 13px; }
+.log-heading h3 { font-size: 13px; }
+.log-heading span, .log-item, .empty-log { font-size: 12px; }
+.log-list { gap: 8px; padding-top: 12px; }
+.log-item time { flex-basis: 60px; font-size: 12px; }
+.footer { margin-top: 36px; padding-top: 16px; font-size: 11px; }
+
+.storage-modal { width: min(820px, 100%); max-height: min(820px, 90vh); padding: 29px; border-radius: 20px; }
+.modal-heading h2 { font-size: 29px; }
+.close-modal { width: 42px; height: 42px; font-size: 29px; }
+.modal-description { margin: 16px 0 22px; font-size: 14px; }
+.storage-list { grid-template-columns: repeat(auto-fill, minmax(185px, 1fr)); gap: 15px; }
+.storage-entry { display: flex; aspect-ratio: 1 / 1; min-width: 0; flex-direction: column; align-items: stretch; gap: 11px; padding: 13px; border: 1px solid rgba(185, 147, 240, .2); border-radius: 14px; background: linear-gradient(150deg, rgba(64, 43, 89, .28), rgba(255, 255, 255, .025)); }
+.storage-image-wrap { display: grid; flex: 1 1 48%; min-height: 0; place-items: center; overflow: hidden; border-radius: 10px; background: radial-gradient(ellipse, rgba(154, 105, 222, .14), transparent 70%); }
+.storage-image-wrap img { width: 100%; height: 100%; max-height: 125px; object-fit: contain; }
+.storage-entry .entry-info { display: grid; flex: 0 0 auto; min-height: 0; gap: 4px; }
+.entry-info strong { overflow: hidden; color: #f0e7ff; font-size: 15px; text-overflow: ellipsis; white-space: nowrap; }
+.entry-info small { color: #b29ecb; font-size: 11px; }
+.entry-info p { display: -webkit-box; overflow: hidden; margin: 3px 0 0; color: #a99db7; font-size: 11px; line-height: 1.45; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
+.storage-empty { padding: 40px 0; font-size: 14px; }
+.toast { bottom: 30px; padding: 13px 20px; font-size: 14px; }
+
+@media (max-width: 760px) {
+  .game-shell { width: min(100% - 28px, 640px); padding-top: 20px; }
+  .intro { margin-top: 40px; }
+  .sword-stage { height: 300px; }
+  .sword-image { height: 265px; }
+  .chance-panel { padding: 16px 19px 18px; }
+  .chance-heading { align-items: flex-start; flex-direction: column; gap: 4px; }
+  .chance-heading span { text-align: left; }
+  .sword-info { padding: 20px 20px 22px; }
+  .sword-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 13px; }
+  .stat-item:nth-child(3) { padding-left: 0; border-left: 0; }
+  .action-buttons { grid-template-columns: 1fr; }
+  .action-button { min-height: 76px; }
+  .storage-modal { padding: 22px; }
+  .storage-list { grid-template-columns: repeat(auto-fill, minmax(145px, 1fr)); gap: 11px; }
+}
+@media (max-width: 430px) {
+  .game-shell { width: calc(100% - 24px); }
+  .brand-mark { width: 38px; height: 38px; font-size: 23px; }
+  .brand-copy strong { font-size: 16px; }
+  .brand-copy small { font-size: 9px; letter-spacing: 3px; }
+  .top-actions { gap: 7px; }
+  .wallet, .storage-top-button { min-height: 43px; gap: 6px; padding: 0 9px; }
+  .wallet { font-size: 18px; }
+  .wallet small { display: inline; font-size: 9px; }
+  .coin-icon { font-size: 14px; }
+  .storage-top-button { font-size: 11px; }
+  .storage-top-button b { min-width: 19px; height: 19px; font-size: 11px; }
+  .intro h1 { font-size: 29px; }
+  .intro-copy { font-size: 12px; }
+  .sword-stage { height: 270px; }
+  .sword-image { height: 235px; }
+  .chance-panel { padding: 14px 15px 16px; }
+  .chance-track { height: 16px; }
+  .chance-legend { gap: 7px; }
+  .chance-legend-item { gap: 5px; font-size: 11px; }
+  .chance-legend-item strong { font-size: 13px; }
+  .sword-title-row h2 { font-size: 22px; }
+  .sword-description { font-size: 13px; }
+  .storage-modal { padding: 18px; }
+  .storage-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .storage-entry { padding: 9px; }
+  .entry-info strong { font-size: 12px; }
+  .entry-info small, .entry-info p { font-size: 9px; }
+  .footer { flex-direction: column; gap: 6px; }
 }
