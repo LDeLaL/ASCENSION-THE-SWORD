@@ -18,6 +18,7 @@
   <link rel="stylesheet" href="1-10-sword/6-sword.css">
   <link rel="stylesheet" href="1-10-sword/7-sword.css">
   <link rel="stylesheet" href="1-10-sword/8-sword.css">
+  <link rel="stylesheet" href="system/codex.css">
 </head>
 <body>
   <div class="ambient ambient-one"></div>
@@ -41,6 +42,9 @@
         </div>
         <button class="storage-top-button" id="openStorageButton" type="button">
           <span aria-hidden="true">▤</span> 보관함 <b id="storageCount">0</b>
+        </button>
+        <button class="codex-top-button" id="openCodexButton" type="button" aria-haspopup="dialog" aria-controls="codexModal">
+          <span aria-hidden="true">▧</span> 도감 <b id="codexCount">1/8</b>
         </button>
       </div>
     </header>
@@ -168,6 +172,32 @@
       <p class="modal-description">보관한 검을 한눈에 확인할 수 있습니다. 검의 이름과 설명, 보관 수량이 표시됩니다.</p>
       <div class="storage-list" id="storageList"></div>
       <p class="storage-empty" id="storageEmpty">아직 보관한 검이 없습니다.</p>
+    </section>
+  </div>
+
+  <div class="codex-backdrop" id="codexModal" aria-hidden="true">
+    <section class="codex-book" role="dialog" aria-modal="true" aria-labelledby="codexTitle">
+      <header class="codex-header">
+        <div class="codex-title-group">
+          <p class="codex-eyebrow">SWORD ARCHIVE · COLLECTION</p>
+          <h2 id="codexTitle">검의 도감</h2>
+          <p class="codex-subtitle">여정에서 발견한 검들이 이 책에 기록됩니다. 아직 만나지 못한 검은 미지의 기록으로 남아 있습니다.</p>
+        </div>
+        <div class="codex-header-side">
+          <span class="codex-progress" id="codexProgress">1 / 8 발견</span>
+          <button class="codex-close-button" id="closeCodexButton" type="button" aria-label="도감 닫기">×</button>
+        </div>
+      </header>
+      <div class="codex-spread">
+        <section class="codex-page codex-page-left" aria-label="1페이지">
+          <div class="codex-page-heading"><span>Ⅰ · THE BEGINNING</span><span>첫 번째 기록</span></div>
+          <div class="codex-grid" id="codexLeftPage"></div>
+        </section>
+        <section class="codex-page codex-page-right" aria-label="2페이지">
+          <div class="codex-page-heading"><span>Ⅱ · BEYOND THE LIMIT</span><span>이어지는 기록</span></div>
+          <div class="codex-grid" id="codexRightPage"></div>
+        </section>
+      </div>
     </section>
   </div>
 
