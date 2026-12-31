@@ -16,11 +16,11 @@
   color: #d2b99f;
   text-shadow: 0 0 12px rgba(187, 158, 129, .48);
 }
-/* 가로로 긴 단검은 다른 검보다 조금 작고 단정하게 표시 */
+/* 부싯돌 단검은 기존 표시 크기의 약 1/1.7로 축소 */
 #swordStage[data-sword="flint"] .sword-image {
-  width: 68%;
+  width: 40%;
   height: auto;
-  max-width: 490px;
-  max-height: 190px;
+  max-width: 288px;
+  max-height: 112px;
   object-fit: contain;
 }
