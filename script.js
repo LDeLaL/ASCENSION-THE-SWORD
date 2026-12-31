@@ -30,6 +30,8 @@ const ui = {
 const defaultState = () => ({ currentSwordId: "plain", gold: 500, inventory: [] });
 let state = loadState();
 let toastTimer = null;
+let isShattering = false;
+let shatterDisplaySwordId = null;
 
 function loadState() {
   try {
@@ -64,7 +66,8 @@ function saveState() {
 }
 
 function currentSword() {
-  return SWORD_BY_ID.get(state.currentSwordId) ?? plainSword;
+  // 파손 연출이 끝날 때까지는 기존 검을 화면에 남기되, 저장 데이터는 이미 1단계로 초기화합니다.
+  return SWORD_BY_ID.get(shatterDisplaySwordId ?? state.currentSwordId) ?? plainSword;
 }
 
 function getInventoryCount(swordId) {
@@ -132,7 +135,10 @@ function render() {
   ui.storedThisCount.textContent = `${storedCount}개`;
   renderChance(sword);
 
-  ui.enhance.disabled = !canEnhance || !enoughGold;
+  ui.enhance.disabled = isShattering || !canEnhance || !enoughGold;
+  ui.sell.disabled = isShattering;
+  ui.store.disabled = isShattering;
+  ui.reset.disabled = isShattering;
   if (!canEnhance) {
     ui.enhanceSubtext.textContent = "최고 단계 · 더 이상 강화할 수 없습니다";
   } else if (!enoughGold) {
@@ -188,7 +194,38 @@ function animateSword() {
   window.setTimeout(() => ui.stage.classList.remove("is-animating"), 850);
 }
 
+function animateShatter(onComplete) {
+  ui.stage.classList.remove("is-animating", "is-shattering");
+  const debris = document.createElement("div");
+  debris.className = "shatter-debris";
+  const shards = [
+    [-150, -88, -125, 23, 42], [-92, 78, 95, 18, 34], [-28, -112, -35, 20, 38],
+    [52, -92, 72, 24, 44], [125, 48, 145, 20, 36], [168, -28, 210, 16, 31],
+    [42, 112, 165, 22, 39], [-168, 16, -85, 18, 33]
+  ];
+  for (const [dx, dy, rotation, width, height] of shards) {
+    const shard = document.createElement("span");
+    shard.className = "shatter-fragment";
+    shard.style.setProperty("--dx", `${dx}px`);
+    shard.style.setProperty("--dy", `${dy}px`);
+    shard.style.setProperty("--rotation", `${rotation}deg`);
+    shard.style.setProperty("--width", `${width}px`);
+    shard.style.setProperty("--height", `${height}px`);
+    debris.append(shard);
+  }
+  ui.stage.append(debris);
+  void ui.stage.offsetWidth;
+  ui.stage.classList.add("is-shattering");
+
+  window.setTimeout(() => {
+    ui.stage.classList.remove("is-shattering");
+    debris.remove();
+    if (typeof onComplete === "function") onComplete();
+  }, 850);
+}
+
 function sellCurrentSword() {
+  if (isShattering) return;
   const sword = currentSword();
   state.gold += sword.price;
   state.currentSwordId = "plain";
@@ -199,6 +236,7 @@ function sellCurrentSword() {
 }
 
 function storeCurrentSword() {
+  if (isShattering) return;
   const sword = currentSword();
   addToInventory(sword.id);
   state.currentSwordId = "plain";
@@ -209,6 +247,7 @@ function storeCurrentSword() {
 }
 
 function resetGame() {
+  if (isShattering) return;
   const confirmed = window.confirm(
     "정말 처음부터 다시 시작할까요?\n보유 골드와 현재 검, 보관함 기록이 모두 초기화됩니다."
   );
@@ -224,6 +263,7 @@ function resetGame() {
 }
 
 function enhanceCurrentSword() {
+  if (isShattering) return;
   const sword = currentSword();
   if (!sword.nextSwordId && !sword.transcendSwordId) return;
   if (state.gold < sword.enhanceCost) {
@@ -264,8 +304,21 @@ function enhanceCurrentSword() {
       : `초월 판정 성공! ${ascended.name}을(를) 획득했습니다. (-${sword.enhanceCost}G)`);
     showToast(`✦ 초월 성공! ${ascended.name} ✦`);
   } else {
-    setMessage(`강화에 실패했습니다. 검은 그대로 유지됩니다. (-${sword.enhanceCost}G)`);
-    showToast("강화 실패… 검은 안전하게 유지됐습니다.");
+    // 실패하면 추가 보상이나 보관 처리 없이 현재 검을 파괴하고 1단계로 초기화합니다.
+    state.currentSwordId = plainSword.id;
+    shatterDisplaySwordId = sword.id;
+    isShattering = true;
+    setMessage(`강화 실패! ${sword.name}이(가) 파괴됩니다. 1단계 검으로 돌아갑니다. (-${sword.enhanceCost}G)`);
+    showToast("강화 실패 · 검이 파괴되었습니다.");
+    render(); // 현재 화면은 기존 검을 보여주지만 저장 데이터는 1단계로 바뀝니다.
+    animateShatter(() => {
+      shatterDisplaySwordId = null;
+      isShattering = false;
+      render();
+      setMessage(`강화 실패로 ${sword.name}이(가) 깨졌습니다. 1단계 검으로 초기화되었으며 별도 보상은 없습니다.`);
+      animateSword();
+    });
+    return;
   }
 
   render();
