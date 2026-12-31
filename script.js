@@ -6,6 +6,7 @@ import { sword as fireSword } from "./1-10-sword/5-sword.js";
 import { sword as blackIronSword } from "./1-10-sword/6-sword.js";
 import { sword as frostSword } from "./1-10-sword/7-sword.js";
 import { sword as flintDagger } from "./1-10-sword/8-sword.js";
+import { createCodex } from "./system/codex.js";
 
 const SWORDS = [plainSword, decentSword, sturdySword, ascendedSword, fireSword, blackIronSword, frostSword, flintDagger];
 const SWORD_BY_ID = new Map(SWORDS.map((item) => [item.id, item]));
@@ -27,7 +28,7 @@ const ui = {
   toast: $("#toast")
 };
 
-const defaultState = () => ({ currentSwordId: "plain", gold: 500, inventory: [] });
+const defaultState = () => ({ currentSwordId: "plain", gold: 500, inventory: [], discoveredSwordIds: ["plain"] });
 let state = loadState();
 let toastTimer = null;
 let isShattering = false;
@@ -45,10 +46,20 @@ function loadState() {
         }))
       : [];
     const currentSwordId = SWORD_BY_ID.has(parsed.currentSwordId) ? parsed.currentSwordId : "plain";
+    const discoveredSwordIds = new Set(
+      Array.isArray(parsed.discoveredSwordIds)
+        ? parsed.discoveredSwordIds.filter((id) => SWORD_BY_ID.has(id))
+        : []
+    );
+    // 이전 버전의 저장 데이터도 현재 검과 보관 중인 검은 발견한 것으로 복구합니다.
+    discoveredSwordIds.add("plain");
+    discoveredSwordIds.add(currentSwordId);
+    safeInventory.forEach((entry) => discoveredSwordIds.add(entry.swordId));
     return {
       currentSwordId,
       gold: Math.max(0, Math.floor(Number(parsed.gold) || 0)),
-      inventory: safeInventory
+      inventory: safeInventory,
+      discoveredSwordIds: [...discoveredSwordIds]
     };
   } catch (error) {
     console.warn("Save data could not be loaded. A new game will start.", error);
@@ -74,7 +85,12 @@ function getInventoryCount(swordId) {
   return state.inventory.find((entry) => entry.swordId === swordId)?.count ?? 0;
 }
 
+function markDiscovered(swordId) {
+  if (!state.discoveredSwordIds.includes(swordId)) state.discoveredSwordIds.push(swordId);
+}
+
 function addToInventory(swordId) {
+  markDiscovered(swordId);
   const found = state.inventory.find((entry) => entry.swordId === swordId);
   if (found) found.count += 1;
   else state.inventory.push({ swordId, count: 1 });
@@ -148,6 +164,7 @@ function render() {
   }
 
   if (ui.modal.classList.contains("open")) renderInventory();
+  codex.refresh();
   saveState();
 }
 
@@ -233,6 +250,7 @@ function animateShatter(onComplete) {
 function sellCurrentSword() {
   if (isShattering) return;
   const sword = currentSword();
+  markDiscovered(sword.id);
   state.gold += sword.price;
   state.currentSwordId = "plain";
   setMessage(`${sword.name}을(를) 판매했습니다. 새 1-sword를 받았습니다.`);
@@ -262,6 +280,7 @@ function resetGame() {
   state = defaultState();
   ui.modal.classList.remove("open");
   ui.modal.setAttribute("aria-hidden", "true");
+  codex.close();
   render();
   setMessage("새로운 여정을 시작합니다. 첫 번째 검부터 다시 도전해 보세요!");
   animateSword();
@@ -293,6 +312,7 @@ function enhanceCurrentSword() {
       return;
     }
     state.currentSwordId = nextSword.id;
+    markDiscovered(nextSword.id);
     setMessage(`강화 성공! ${nextSword.name}(으)로 성장했습니다. (-${sword.enhanceCost}G)`);
     showToast(`강화 성공! ${nextSword.name}`);
   } else if (roll < transcendLimit && sword.transcendSwordId) {
@@ -304,6 +324,7 @@ function enhanceCurrentSword() {
       return;
     }
     state.currentSwordId = ascended.id;
+    markDiscovered(ascended.id);
     const tierJump = ascended.tier - sword.tier;
     setMessage(tierJump > 1
       ? `초월 성공! 두 단계를 뛰어넘어 ${ascended.name}(으)로 진화했습니다! (-${sword.enhanceCost}G)`
@@ -343,6 +364,11 @@ function closeStorage() {
   ui.modal.setAttribute("aria-hidden", "true");
   $("#openStorageButton").focus();
 }
+
+const codex = createCodex({
+  swords: SWORDS,
+  getDiscoveredSwordIds: () => state.discoveredSwordIds
+});
 
 ui.image.addEventListener("error", () => {
   ui.image.style.display = "none";
