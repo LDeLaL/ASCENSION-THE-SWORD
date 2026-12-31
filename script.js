@@ -196,23 +196,29 @@ function animateSword() {
 
 function animateShatter(onComplete) {
   ui.stage.classList.remove("is-animating", "is-shattering");
+  ui.stage.querySelector(".shatter-debris")?.remove();
+
   const debris = document.createElement("div");
   debris.className = "shatter-debris";
-  const shards = [
-    [-150, -88, -125, 23, 42], [-92, 78, 95, 18, 34], [-28, -112, -35, 20, 38],
-    [52, -92, 72, 24, 44], [125, 48, 145, 20, 36], [168, -28, 210, 16, 31],
-    [42, 112, 165, 22, 39], [-168, 16, -85, 18, 33]
-  ];
-  for (const [dx, dy, rotation, width, height] of shards) {
-    const shard = document.createElement("span");
-    shard.className = "shatter-fragment";
-    shard.style.setProperty("--dx", `${dx}px`);
-    shard.style.setProperty("--dy", `${dy}px`);
-    shard.style.setProperty("--rotation", `${rotation}deg`);
-    shard.style.setProperty("--width", `${width}px`);
-    shard.style.setProperty("--height", `${height}px`);
-    debris.append(shard);
+
+  // 칼 조각 대신, 칼 주변에서 시작해 회색 먼지처럼 퍼지는 파티클을 생성합니다.
+  const particleCount = 32;
+  for (let i = 0; i < particleCount; i += 1) {
+    const angle = (Math.PI * 2 * i) / particleCount + Math.sin(i * 2.17) * 0.18;
+    const distance = 75 + ((i * 37) % 105);
+    const startX = Math.sin(i * 1.73) * 78;
+    const startY = Math.cos(i * 2.31) * 33;
+    const particle = document.createElement("span");
+    particle.className = "shatter-particle";
+    particle.style.setProperty("--sx", `${startX.toFixed(1)}px`);
+    particle.style.setProperty("--sy", `${startY.toFixed(1)}px`);
+    particle.style.setProperty("--dx", `${(Math.cos(angle) * distance).toFixed(1)}px`);
+    particle.style.setProperty("--dy", `${(Math.sin(angle) * distance * 0.72).toFixed(1)}px`);
+    particle.style.setProperty("--size", `${5 + ((i * 7) % 8)}px`);
+    particle.style.setProperty("--delay", `${(i % 8) * 22}ms`);
+    debris.append(particle);
   }
+
   ui.stage.append(debris);
   void ui.stage.offsetWidth;
   ui.stage.classList.add("is-shattering");
@@ -221,7 +227,7 @@ function animateShatter(onComplete) {
     ui.stage.classList.remove("is-shattering");
     debris.remove();
     if (typeof onComplete === "function") onComplete();
-  }, 850);
+  }, 1050);
 }
 
 function sellCurrentSword() {
