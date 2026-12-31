@@ -1,0 +1,24 @@
+/* 8-sword: 부싯돌 단검 - 담백한 돌빛과 흙빛 효과 */
+#swordStage[data-sword="flint"] .sword-glow {
+  width: 245px;
+  height: 250px;
+  background: rgba(151, 126, 105, .27);
+}
+#swordStage[data-sword="flint"] .sword-orbit {
+  width: 250px;
+  height: 250px;
+  border-color: rgba(190, 165, 139, .23);
+}
+#swordStage[data-sword="flint"] .sword-image {
+  filter: drop-shadow(0 15px 23px rgba(0, 0, 0, .66)) drop-shadow(0 0 9px rgba(187, 161, 134, .18));
+}
+#swordStage[data-sword="flint"] .stage-star {
+  color: #d2b99f;
+  text-shadow: 0 0 12px rgba(187, 158, 129, .48);
+}
+/* 가로로 긴 단검 이미지가 작아 보이지 않도록 표시 폭을 넓힘 */
+#swordStage[data-sword="flint"] .sword-image {
+  width: 88%;
+  height: auto;
+  max-width: 88%;
+}
