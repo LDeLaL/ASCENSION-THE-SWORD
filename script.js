@@ -4,8 +4,10 @@ import { sword as sturdySword } from "./1-10-sword/3-sword.js";
 import { sword as ascendedSword } from "./1-10-sword/4-sword.js";
 import { sword as fireSword } from "./1-10-sword/5-sword.js";
 import { sword as blackIronSword } from "./1-10-sword/6-sword.js";
+import { sword as frostSword } from "./1-10-sword/7-sword.js";
+import { sword as flintDagger } from "./1-10-sword/8-sword.js";
 
-const SWORDS = [plainSword, decentSword, sturdySword, ascendedSword, fireSword, blackIronSword];
+const SWORDS = [plainSword, decentSword, sturdySword, ascendedSword, fireSword, blackIronSword, frostSword, flintDagger];
 const SWORD_BY_ID = new Map(SWORDS.map((item) => [item.id, item]));
 const SAVE_KEY = "ascension-the-sword-save-v1";
 
