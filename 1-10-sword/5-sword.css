@@ -1,0 +1,18 @@
+/* 5-sword: 절제된 불꽃빛 효과 */
+#swordStage[data-sword="fire"] .sword-glow {
+  width: 260px;
+  height: 270px;
+  background: rgba(221, 91, 42, .34);
+}
+#swordStage[data-sword="fire"] .sword-orbit {
+  width: 250px;
+  height: 250px;
+  border-color: rgba(255, 145, 86, .23);
+}
+#swordStage[data-sword="fire"] .sword-image {
+  filter: drop-shadow(0 14px 24px rgba(0, 0, 0, .55)) drop-shadow(0 0 13px rgba(236, 95, 45, .27));
+}
+#swordStage[data-sword="fire"] .stage-star {
+  color: #ffc19b;
+  text-shadow: 0 0 14px rgba(255, 115, 62, .72);
+}
