@@ -1,0 +1,18 @@
+/* 7-sword: 냉기의 검 - 차분한 얼음빛 효과 */
+#swordStage[data-sword="frost"] .sword-glow {
+  width: 270px;
+  height: 280px;
+  background: rgba(111, 190, 255, .34);
+}
+#swordStage[data-sword="frost"] .sword-orbit {
+  width: 264px;
+  height: 264px;
+  border-color: rgba(171, 218, 255, .32);
+}
+#swordStage[data-sword="frost"] .sword-image {
+  filter: drop-shadow(0 15px 25px rgba(0, 0, 0, .58)) drop-shadow(0 0 15px rgba(119, 194, 255, .36));
+}
+#swordStage[data-sword="frost"] .stage-star {
+  color: #c8eaff;
+  text-shadow: 0 0 15px rgba(133, 205, 255, .8);
+}
