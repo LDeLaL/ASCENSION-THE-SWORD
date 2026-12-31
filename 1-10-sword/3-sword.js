@@ -5,7 +5,7 @@ export const sword = {
   tierLabel: "TIER 03",
   description: "단단한 재질로 만들어져 쉽게 흔들리지 않는다. 초반 단계의 든든한 검이다.",
   image: "sword-images/3-sword.png",
-  price: 30,
+  price: 40,
   enhanceCost: 30,
   successRate: 92,
   transcendRate: 0.5,
