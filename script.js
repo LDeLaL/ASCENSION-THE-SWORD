@@ -2,8 +2,10 @@ import { sword as plainSword } from "./1-10-sword/1-sword.js";
 import { sword as decentSword } from "./1-10-sword/2-sword.js";
 import { sword as sturdySword } from "./1-10-sword/3-sword.js";
 import { sword as ascendedSword } from "./1-10-sword/4-sword.js";
+import { sword as fireSword } from "./1-10-sword/5-sword.js";
+import { sword as blackIronSword } from "./1-10-sword/6-sword.js";
 
-const SWORDS = [plainSword, decentSword, sturdySword, ascendedSword];
+const SWORDS = [plainSword, decentSword, sturdySword, ascendedSword, fireSword, blackIronSword];
 const SWORD_BY_ID = new Map(SWORDS.map((item) => [item.id, item]));
 const SAVE_KEY = "ascension-the-sword-save-v1";
 
@@ -17,6 +19,7 @@ const ui = {
   successBar: $("#successBar"), transcendBar: $("#transcendBar"), failBar: $("#failBar"),
   chanceSummary: $("#chanceSummary"), storedThisCount: $("#storedThisCount"),
   sell: $("#sellButton"), store: $("#storeButton"), enhance: $("#enhanceButton"),
+  reset: $("#resetGameButton"),
   enhanceSubtext: $("#enhanceSubtext"), message: $("#systemMessage"),
   modal: $("#storageModal"), storageList: $("#storageList"), storageEmpty: $("#storageEmpty"),
   toast: $("#toast")
@@ -203,6 +206,21 @@ function storeCurrentSword() {
   showToast(`${sword.name} 보관 완료`);
 }
 
+function resetGame() {
+  const confirmed = window.confirm(
+    "정말 처음부터 다시 시작할까요?\n보유 골드와 현재 검, 보관함 기록이 모두 초기화됩니다."
+  );
+  if (!confirmed) return;
+
+  state = defaultState();
+  ui.modal.classList.remove("open");
+  ui.modal.setAttribute("aria-hidden", "true");
+  render();
+  setMessage("새로운 여정을 시작합니다. 첫 번째 검부터 다시 도전해 보세요!");
+  animateSword();
+  showToast("게임이 처음부터 다시 시작되었습니다.");
+}
+
 function enhanceCurrentSword() {
   const sword = currentSword();
   if (!sword.nextSwordId && !sword.transcendSwordId) return;
@@ -276,6 +294,7 @@ ui.image.addEventListener("load", () => {
 ui.sell.addEventListener("click", sellCurrentSword);
 ui.store.addEventListener("click", storeCurrentSword);
 ui.enhance.addEventListener("click", enhanceCurrentSword);
+ui.reset.addEventListener("click", resetGame);
 $("#openStorageButton").addEventListener("click", openStorage);
 $("#closeStorageButton").addEventListener("click", closeStorage);
 ui.modal.addEventListener("click", (event) => { if (event.target === ui.modal) closeStorage(); });
