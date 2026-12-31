@@ -1843,16 +1843,16 @@ button { font: inherit; }
   .reset-game-button { right: 11px; bottom: 11px; min-height: 35px; padding: 0 10px; font-size: 10px; }
 }
 
-/* 강화 실패: 검이 흔들린 뒤 파편으로 흩어지는 연출 */
+/* 강화 실패: 검은 천천히 흐려지고 회색 먼지 파티클이 바깥으로 퍼지는 연출 */
 .sword-stage.is-shattering .sword-image {
-  animation: sword-shatter 850ms cubic-bezier(.45, 0, .8, .35) forwards;
+  animation: sword-fade-away 1050ms ease-out forwards;
   transform-origin: 50% 50%;
-  will-change: transform, opacity, filter, clip-path;
+  will-change: transform, opacity, filter;
 }
 .sword-stage.is-shattering .sword-glow,
 .sword-stage.is-shattering .sword-rays,
 .sword-stage.is-shattering .sword-orbit {
-  animation: shatter-flash 850ms ease-out forwards;
+  animation: shatter-flash 1050ms ease-out forwards;
 }
 .shatter-debris {
   position: absolute;
@@ -1861,36 +1861,33 @@ button { font: inherit; }
   overflow: hidden;
   pointer-events: none;
 }
-.shatter-fragment {
+.shatter-particle {
   position: absolute;
-  top: 50%;
-  left: 50%;
-  width: var(--width);
-  height: var(--height);
+  top: calc(50% + var(--sy));
+  left: calc(50% + var(--sx));
+  width: var(--size);
+  height: var(--size);
+  border-radius: 50%;
   opacity: 0;
-  background: linear-gradient(135deg, rgba(245, 247, 255, .98), rgba(157, 164, 181, .9) 52%, rgba(74, 80, 96, .82));
-  border: 1px solid rgba(255, 255, 255, .58);
-  clip-path: polygon(50% 0, 100% 42%, 63% 100%, 0 68%);
-  filter: drop-shadow(0 0 7px rgba(221, 230, 255, .75));
-  animation: shard-burst 780ms cubic-bezier(.16, .72, .24, 1) forwards;
+  background: radial-gradient(circle at 35% 30%, rgba(235, 237, 242, .92), rgba(151, 157, 168, .72) 48%, rgba(91, 97, 108, .12) 100%);
+  box-shadow: 0 0 9px rgba(174, 180, 191, .24);
+  filter: blur(.35px);
+  animation: gray-dust-spread 980ms ease-out var(--delay) forwards;
 }
-@keyframes sword-shatter {
-  0% { opacity: 1; transform: translate(0, 0) rotate(0) scale(1); filter: brightness(1); clip-path: inset(0); }
-  10% { transform: translate(-4px, 1px) rotate(-1.5deg); filter: brightness(1.9) contrast(1.35); }
-  20% { transform: translate(5px, -2px) rotate(1.8deg); filter: brightness(2.2) contrast(1.5); }
-  31% { transform: translate(-5px, 3px) rotate(-2.5deg); filter: brightness(1.6); }
-  44% { opacity: .95; transform: translate(2px, -2px) rotate(1deg) scale(1.02); clip-path: polygon(0 0, 100% 0, 100% 43%, 75% 56%, 63% 48%, 50% 62%, 35% 48%, 22% 61%, 0 48%); }
-  70% { opacity: .48; transform: translate(18px, 23px) rotate(9deg) scale(.88); filter: brightness(1.8) grayscale(.65) blur(1px); }
-  100% { opacity: 0; transform: translate(48px, 72px) rotate(24deg) scale(.55); filter: brightness(2) grayscale(1) blur(7px); clip-path: polygon(15% 0, 100% 20%, 68% 100%, 0 72%); }
+@keyframes sword-fade-away {
+  0% { opacity: 1; transform: scale(1); filter: grayscale(0) blur(0); }
+  32% { opacity: .82; transform: scale(.985); filter: grayscale(.35) blur(.4px); }
+  72% { opacity: .32; transform: scale(.96); filter: grayscale(.8) blur(2px); }
+  100% { opacity: 0; transform: scale(.93); filter: grayscale(1) blur(5px); }
 }
-@keyframes shard-burst {
-  0% { opacity: 0; transform: translate(-50%, -50%) scale(.16) rotate(0); }
-  18% { opacity: .98; transform: translate(-50%, -50%) scale(1) rotate(12deg); }
-  100% { opacity: 0; transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(.16) rotate(var(--rotation)); }
+@keyframes gray-dust-spread {
+  0% { opacity: 0; transform: translate(-50%, -50%) scale(.45); }
+  14% { opacity: .78; }
+  100% { opacity: 0; transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(.12); }
 }
 @keyframes shatter-flash {
-  0%, 35% { opacity: 1; }
-  55% { opacity: .45; }
+  0%, 25% { opacity: 1; }
+  58% { opacity: .38; }
   100% { opacity: 0; }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -1898,6 +1895,5 @@ button { font: inherit; }
   .sword-stage.is-shattering .sword-glow,
   .sword-stage.is-shattering .sword-rays,
   .sword-stage.is-shattering .sword-orbit,
-  .shatter-fragment { animation-duration: 1ms; }
+  .shatter-particle { animation-duration: 1ms; animation-delay: 0ms; }
 }
-
