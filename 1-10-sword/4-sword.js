@@ -6,7 +6,7 @@ export const sword = {
   tierLabel: "TIER 04 · WOODCUTTER",
   description: "나무꾼의 손길이 깃든 날렵한 검. 투박한 손잡이와 잎 장식이 소박한 개성을 더한다.",
   image: "sword-images/4-sword.png",
-  price: 80,
+  price: 180,
   enhanceCost: 40,
   successRate: 90,
   transcendRate: 0.5,
